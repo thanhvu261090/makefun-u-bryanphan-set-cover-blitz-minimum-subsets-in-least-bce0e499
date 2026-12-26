@@ -63,6 +63,17 @@ The result is always the exact optimum (or `-1` when some element is
 in no subset). Only the Python standard library is used; there is no
 network access and no file I/O beyond stdin/stdout.
 
+## Why it is fast
+
+The decisive trick is branching on the rarest element: pick the
+uncovered element that the fewest subsets can cover, and the search
+tree collapses into a narrow fork instead of exploding over all 64
+subsets. Combined with the exact reductions (dominated subsets,
+forced essentials, component splitting) and the packing lower bound,
+most components are settled by proof rather than by enumeration.
+Nothing here is a heuristic answer: every printed number is the
+proven minimum.
+
 ## Verification
 
 - The sample above prints `2` then `-1` under `python3 -P -s main.py`.

@@ -10,6 +10,12 @@ connected-component splitting, greedy + randomised-greedy upper bounds,
 then branch-and-bound branching on the rarest uncovered element with
 essential-subset forcing, a packing lower bound, a cardinality lower
 bound, dominated-candidate pruning and a transposition table.
+
+Branching on the rarest uncovered element is the blitz move: an element
+only two or three subsets can cover turns the search into a narrow fork,
+and the packing bound then proves no smaller cover exists long before
+the tree is exhausted.  Every reduction is exact, so the printed count
+is the proven minimum, never a heuristic guess.
 """
 import random
 import sys
